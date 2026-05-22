@@ -32,8 +32,12 @@ body{
   color:var(--txt);
   font-family:'Exo 2',sans-serif;
   min-height:100vh;
+  min-height:100dvh;
   display:flex;align-items:center;justify-content:center;
-  padding:16px;overflow:hidden;position:relative;
+  padding:60px 14px 20px;
+  overflow-x:hidden;
+  overflow-y:auto;
+  position:relative;
 }
 
 /* ── BACKGROUND CANVAS ── */
@@ -371,6 +375,7 @@ body{
   display:flex;flex-direction:column;
   align-items:center;justify-content:center;
   padding:24px;
+  overflow-y:auto;
   transition:opacity .5s ease, transform .5s ease;
 }
 .mode-screen.hide{
@@ -486,8 +491,8 @@ body{
 
 /* ── HOME BUTTON ── */
 .home-btn{
-  position:fixed;top:16px;left:16px;z-index:250;
-  width:48px;height:48px;border-radius:50%;
+  position:fixed;top:12px;left:12px;z-index:250;
+  width:44px;height:44px;border-radius:50%;
   background:rgba(8,4,20,.85);
   border:1.5px solid rgba(0,212,255,.4);
   color:#00d4ff;
@@ -577,9 +582,127 @@ body{
 /* confetti canvas */
 #cvcf{position:fixed;inset:0;pointer-events:none;z-index:100}
 
+/* ══════════════════════════════════
+   MOBILE & RESPONSIVE FIXES
+   ══════════════════════════════════ */
+
+/* ── Small phones (≤380px) ── */
 @media(max-width:380px){
-  :root{--r:10px}
-  .board{gap:7px}
+  :root{--r:9px}
+
+  body{padding:56px 10px 16px}
+
+  .wrap{gap:10px;max-width:100%}
+
+  .logo{font-size:1.8rem;letter-spacing:5px}
+  .logo-sub{font-size:.55rem;letter-spacing:3px}
+
+  .players{gap:6px}
+  .pcard{padding:8px 9px;gap:7px}
+  .psym{font-size:1.5rem}
+  .ptype{font-size:.5rem;letter-spacing:1.5px}
+  .pname{font-size:.75rem}
+  .pdot{width:6px;height:6px}
+
+  .scorebar{padding:3px}
+  .sseg{font-size:.9rem;padding:4px 0}
+  .sseg.sd{font-size:.8rem}
+  .slbl{font-size:.44rem;letter-spacing:1.5px}
+
+  .turn-banner{padding:8px 12px;font-size:.62rem;letter-spacing:2px}
+  .turn-sym{font-size:.95rem}
+
+  .board{gap:6px}
+  .mark-x{inset:15%}
+  .mark-x::before,.mark-x::after{height:14%}
+  .mark-o{border-width:12%}
+
+  .diff-wrap{gap:4px;padding:3px}
+  .dbtn{font-size:.55rem;padding:7px 2px;letter-spacing:1.5px}
+
+  .btn-row{gap:6px}
+  .btn{font-size:.6rem;padding:11px 6px;letter-spacing:1.5px}
+
+  .thinking{font-size:.58rem;gap:4px}
+  .dot{width:5px;height:5px}
+
+  /* popup tighter */
+  .popup{padding:36px 20px 24px;border-radius:18px}
+  .popup-icon{font-size:2.8rem}
+  .popup-title{font-size:1.3rem;letter-spacing:2px}
+  .popup-desc{font-size:.65rem;letter-spacing:1.5px;margin-bottom:20px}
+  .pbtn{padding:12px;font-size:.68rem;letter-spacing:2px}
+
+  /* mode screen */
+  .ms-logo{font-size:2.8rem;letter-spacing:6px}
+  .ms-sub{font-size:.6rem;letter-spacing:3px;margin-bottom:28px}
+  .ms-card{padding:16px 14px;gap:12px;border-radius:14px}
+  .ms-icon{width:48px;height:48px;font-size:2.1rem;border-radius:12px}
+  .ms-title{font-size:.9rem;letter-spacing:1.5px}
+  .ms-desc{font-size:.62rem;line-height:1.4}
+  .ms-arrow{font-size:1.1rem}
+  .ms-dbtn{font-size:.55rem;padding:6px 3px}
+  .ms-diff{gap:4px;margin-top:8px}
+}
+
+/* ── Mid phones (381–480px) ── */
+@media(min-width:381px) and (max-width:480px){
+  :root{--r:11px}
+
+  body{padding:58px 12px 18px}
+
+  .wrap{gap:13px;max-width:100%}
+
+  .logo{font-size:2rem;letter-spacing:6px}
+
+  .pcard{padding:9px 11px}
+  .psym{font-size:1.7rem}
+
+  .board{gap:8px}
+
+  .ms-card{padding:20px 18px;gap:14px}
+  .ms-icon{width:52px;height:52px;font-size:2.3rem}
+  .ms-sub{margin-bottom:32px}
+}
+
+/* ── Tablet / large phones landscape (481–768px) ── */
+@media(min-width:481px) and (max-width:768px){
+  .wrap{max-width:420px}
+  .ms-cards{max-width:420px}
+}
+
+/* ── Short screens / landscape phones ── */
+@media(max-height:640px){
+  body{padding:52px 14px 12px;align-items:flex-start}
+  .wrap{gap:10px}
+  .logo{font-size:1.7rem;letter-spacing:5px}
+  .logo-sub{display:none}
+  .ms-logo{font-size:2.4rem}
+  .ms-sub{margin-bottom:18px}
+  .ms-card{padding:14px 16px}
+  .popup-icon{font-size:2.4rem;margin-bottom:6px}
+  .popup{padding:32px 28px 26px}
+}
+
+/* ── Very short landscape (≤480px height) ── */
+@media(max-height:480px){
+  body{padding:48px 14px 8px}
+  .wrap{gap:7px}
+  .logo,.logo-sub{display:none}
+  .players{display:none}
+  .thinking{min-height:16px}
+  .scorebar{padding:3px}
+  .sseg{padding:3px 0}
+}
+
+/* ── Touch device tap targets ── */
+@media(hover:none){
+  .cell:hover:not(.taken){transform:none;background:var(--surface);border-color:var(--border)}
+  .ms-card:hover{transform:none}
+  .cell:active:not(.taken){background:var(--card);transform:scale(.97);border-color:var(--border2)}
+  .ms-card:active{transform:scale(.98)}
+  /* Disable tooltips on touch */
+  .home-btn::after{display:none}
 }
 </style>
 </head>
